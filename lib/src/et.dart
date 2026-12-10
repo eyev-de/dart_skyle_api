@@ -16,6 +16,7 @@ import 'data/repositories/calibration_repository_impl.dart';
 import 'data/repositories/gaze_repository_impl.dart';
 import 'data/repositories/positioning_repository_impl.dart';
 import 'data/repositories/profiles_repository_imp.dart';
+import 'data/repositories/raw_gaze_repository_impl.dart';
 import 'data/repositories/raw_video_stream_repository_impl.dart';
 import 'data/repositories/reset_repository_impl.dart';
 import 'data/repositories/settings_repository_impl.dart';
@@ -63,6 +64,7 @@ class ET {
   VersionsRepository versions = VersionsRepositoryImpl();
   ResetRepository reset = ResetRepositoryImpl();
   GazeRepository gaze = GazeRepositoryImpl();
+  RawGazeRepository rawGaze = RawGazeRepositoryImpl();
   PositioningRepository positioning = PositioningRepositoryImpl();
   SwitchRepository switchSettings = SwitchRepositoryImpl();
   final VideoStreamRepository stream = VideoStreamRepositoryImpl();
@@ -360,6 +362,7 @@ class ET {
     versions = VersionsRepositoryImpl(client: client);
     reset = ResetRepositoryImpl(client: client);
     gaze = GazeRepositoryImpl(client: client);
+    rawGaze = RawGazeRepositoryImpl(client: client);
     positioning = PositioningRepositoryImpl(client: client);
     switchSettings = SwitchRepositoryImpl(client: client);
     profiles = ProfilesRepositoryImpl(client: client);
