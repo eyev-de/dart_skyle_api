@@ -314,6 +314,15 @@ const CalibMessages$json = {
       '9': 0,
       '10': 'calibQuality'
     },
+    {
+      '1': 'calibCollecting',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.Skyle.CalibCollecting',
+      '9': 0,
+      '10': 'calibCollecting'
+    },
   ],
   '8': [
     {'1': 'message'},
@@ -325,7 +334,8 @@ final $typed_data.Uint8List calibMessagesDescriptor = $convert.base64Decode(
     'Cg1DYWxpYk1lc3NhZ2VzEjkKDGNhbGliQ29udHJvbBgBIAEoCzITLlNreWxlLkNhbGliQ29udH'
     'JvbEgAUgxjYWxpYkNvbnRyb2wSMwoKY2FsaWJQb2ludBgCIAEoCzIRLlNreWxlLkNhbGliUG9p'
     'bnRIAFIKY2FsaWJQb2ludBI5CgxjYWxpYlF1YWxpdHkYAyABKAsyEy5Ta3lsZS5DYWxpYlF1YW'
-    'xpdHlIAFIMY2FsaWJRdWFsaXR5QgkKB21lc3NhZ2U=');
+    'xpdHlIAFIMY2FsaWJRdWFsaXR5EkIKD2NhbGliQ29sbGVjdGluZxgEIAEoCzIWLlNreWxlLkNh'
+    'bGliQ29sbGVjdGluZ0gAUg9jYWxpYkNvbGxlY3RpbmdCCQoHbWVzc2FnZQ==');
 
 @$core.Deprecated('Use binocularGazeDescriptor instead')
 const BinocularGaze$json = {
@@ -376,6 +386,20 @@ const CalibPoint$json = {
 final $typed_data.Uint8List calibPointDescriptor = $convert.base64Decode(
     'CgpDYWxpYlBvaW50EhQKBWNvdW50GAEgASgFUgVjb3VudBI2CgxjdXJyZW50UG9pbnQYAiABKA'
     'syEi5Ta3lsZS5UeXBlcy5Qb2ludFIMY3VycmVudFBvaW50');
+
+@$core.Deprecated('Use calibCollectingDescriptor instead')
+const CalibCollecting$json = {
+  '1': 'CalibCollecting',
+  '2': [
+    {'1': 'count', '3': 1, '4': 1, '5': 5, '10': 'count'},
+    {'1': 'progress', '3': 2, '4': 1, '5': 5, '10': 'progress'},
+  ],
+};
+
+/// Descriptor for `CalibCollecting`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List calibCollectingDescriptor = $convert.base64Decode(
+    'Cg9DYWxpYkNvbGxlY3RpbmcSFAoFY291bnQYASABKAVSBWNvdW50EhoKCHByb2dyZXNzGAIgAS'
+    'gFUghwcm9ncmVzcw==');
 
 @$core.Deprecated('Use calibQualityDescriptor instead')
 const CalibQuality$json = {
@@ -623,6 +647,12 @@ const IPadOptions_iPadModel$json = {
     {'1': 'IPad15_6', '2': 45},
     {'1': 'IPad15_3', '2': 46},
     {'1': 'IPad15_4', '2': 47},
+    {'1': 'IPad16_8', '2': 48},
+    {'1': 'IPad16_9', '2': 49},
+    {'1': 'IPad16_10', '2': 50},
+    {'1': 'IPad16_11', '2': 51},
+    {'1': 'IPad19_1', '2': 52},
+    {'1': 'IPad19_2', '2': 53},
   ],
 };
 
@@ -630,7 +660,7 @@ const IPadOptions_iPadModel$json = {
 final $typed_data.Uint8List iPadOptionsDescriptor = $convert.base64Decode(
     'CgtJUGFkT3B0aW9ucxIaCghpc09sZGlPUxgBIAEoCFIIaXNPbGRpT1MSIAoLaXNOb3Rab29tZW'
     'QYAiABKAhSC2lzTm90Wm9vbWVkEjQKBW1vZGVsGAMgASgOMhwuU2t5bGUuSVBhZE9wdGlvbnMu'
-    'aVBhZE1vZGVsSABSBW1vZGVsIqgFCglpUGFkTW9kZWwSCwoHSVBhZDhfNRAAEgsKB0lQYWQ4Xz'
+    'aVBhZE1vZGVsSABSBW1vZGVsIv4FCglpUGFkTW9kZWwSCwoHSVBhZDhfNRAAEgsKB0lQYWQ4Xz'
     'YQARILCgdJUGFkOF83EAISCwoHSVBhZDhfOBADEgwKCElQYWQ4XzExEAQSDAoISVBhZDhfMTIQ'
     'BRIMCghJUGFkMTNfMRAGEgwKCElQYWQxM18yEAcSDAoISVBhZDEzXzgQCBIMCghJUGFkMTNfOR'
     'AJEg0KCUlQYWQxM18xMBAKEg0KCUlQYWQxM18xMRALEg0KCUlQYWQxM18xNhAMEg0KCUlQYWQx'
@@ -642,7 +672,9 @@ final $typed_data.Uint8List iPadOptionsDescriptor = $convert.base64Decode(
     'RfMTEQIRIMCghJUGFkMTZfMxAiEgwKCElQYWQxNl80ECMSDAoISVBhZDE2XzUQJBIMCghJUGFk'
     'MTZfNhAlEgwKCElQYWQxNl8xECYSDAoISVBhZDE2XzIQJxIMCghJUGFkMTdfMxAoEgwKCElQYW'
     'QxN180ECkSDAoISVBhZDE3XzEQKhIMCghJUGFkMTdfMhArEgwKCElQYWQxNV81ECwSDAoISVBh'
-    'ZDE1XzYQLRIMCghJUGFkMTVfMxAuEgwKCElQYWQxNV80EC9CEAoOb3B0aW9uYWxfbW9kZWw=');
+    'ZDE1XzYQLRIMCghJUGFkMTVfMxAuEgwKCElQYWQxNV80EC8SDAoISVBhZDE2XzgQMBIMCghJUG'
+    'FkMTZfORAxEg0KCUlQYWQxNl8xMBAyEg0KCUlQYWQxNl8xMRAzEgwKCElQYWQxOV8xEDQSDAoI'
+    'SVBhZDE5XzIQNUIQCg5vcHRpb25hbF9tb2RlbA==');
 
 @$core.Deprecated('Use deviceVersionsDescriptor instead')
 const DeviceVersions$json = {

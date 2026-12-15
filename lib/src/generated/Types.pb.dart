@@ -829,12 +829,14 @@ class Face extends $pb.GeneratedMessage {
     Eyes? eyes,
     $core.List<$core.int>? id,
     HeadPose? headPose,
+    $core.double? confidence,
   }) {
     final result = create();
     if (boundingRect != null) result.boundingRect = boundingRect;
     if (eyes != null) result.eyes = eyes;
     if (id != null) result.id = id;
     if (headPose != null) result.headPose = headPose;
+    if (confidence != null) result.confidence = confidence;
     return result;
   }
 
@@ -858,6 +860,7 @@ class Face extends $pb.GeneratedMessage {
         3, _omitFieldNames ? '' : 'id', $pb.PbFieldType.OY)
     ..aOM<HeadPose>(4, _omitFieldNames ? '' : 'headPose',
         protoName: 'headPose', subBuilder: HeadPose.create)
+    ..aD(5, _omitFieldNames ? '' : 'confidence')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -919,6 +922,15 @@ class Face extends $pb.GeneratedMessage {
   void clearHeadPose() => $_clearField(4);
   @$pb.TagNumber(4)
   HeadPose ensureHeadPose() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  $core.double get confidence => $_getN(4);
+  @$pb.TagNumber(5)
+  set confidence($core.double value) => $_setDouble(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasConfidence() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearConfidence() => $_clearField(5);
 }
 
 /// *

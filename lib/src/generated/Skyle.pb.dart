@@ -986,7 +986,13 @@ class CalibConfirm extends $pb.GeneratedMessage {
   void clearConfirmed() => $_clearField(1);
 }
 
-enum CalibMessages_Message { calibControl, calibPoint, calibQuality, notSet }
+enum CalibMessages_Message {
+  calibControl,
+  calibPoint,
+  calibQuality,
+  calibCollecting,
+  notSet
+}
 
 /// *
 ///  Message wrapping calibration host messages
@@ -995,11 +1001,13 @@ class CalibMessages extends $pb.GeneratedMessage {
     CalibControl? calibControl,
     CalibPoint? calibPoint,
     CalibQuality? calibQuality,
+    CalibCollecting? calibCollecting,
   }) {
     final result = create();
     if (calibControl != null) result.calibControl = calibControl;
     if (calibPoint != null) result.calibPoint = calibPoint;
     if (calibQuality != null) result.calibQuality = calibQuality;
+    if (calibCollecting != null) result.calibCollecting = calibCollecting;
     return result;
   }
 
@@ -1017,19 +1025,22 @@ class CalibMessages extends $pb.GeneratedMessage {
     1: CalibMessages_Message.calibControl,
     2: CalibMessages_Message.calibPoint,
     3: CalibMessages_Message.calibQuality,
+    4: CalibMessages_Message.calibCollecting,
     0: CalibMessages_Message.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CalibMessages',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'Skyle'),
       createEmptyInstance: create)
-    ..oo(0, [1, 2, 3])
+    ..oo(0, [1, 2, 3, 4])
     ..aOM<CalibControl>(1, _omitFieldNames ? '' : 'calibControl',
         protoName: 'calibControl', subBuilder: CalibControl.create)
     ..aOM<CalibPoint>(2, _omitFieldNames ? '' : 'calibPoint',
         protoName: 'calibPoint', subBuilder: CalibPoint.create)
     ..aOM<CalibQuality>(3, _omitFieldNames ? '' : 'calibQuality',
         protoName: 'calibQuality', subBuilder: CalibQuality.create)
+    ..aOM<CalibCollecting>(4, _omitFieldNames ? '' : 'calibCollecting',
+        protoName: 'calibCollecting', subBuilder: CalibCollecting.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1054,11 +1065,13 @@ class CalibMessages extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
   @$pb.TagNumber(3)
+  @$pb.TagNumber(4)
   CalibMessages_Message whichMessage() =>
       _CalibMessages_MessageByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
   @$pb.TagNumber(3)
+  @$pb.TagNumber(4)
   void clearMessage() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -1093,6 +1106,17 @@ class CalibMessages extends $pb.GeneratedMessage {
   void clearCalibQuality() => $_clearField(3);
   @$pb.TagNumber(3)
   CalibQuality ensureCalibQuality() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  CalibCollecting get calibCollecting => $_getN(3);
+  @$pb.TagNumber(4)
+  set calibCollecting(CalibCollecting value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasCalibCollecting() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearCalibCollecting() => $_clearField(4);
+  @$pb.TagNumber(4)
+  CalibCollecting ensureCalibCollecting() => $_ensure(3);
 }
 
 /// *
@@ -1237,6 +1261,72 @@ class CalibPoint extends $pb.GeneratedMessage {
   void clearCurrentPoint() => $_clearField(2);
   @$pb.TagNumber(2)
   $2.Point ensureCurrentPoint() => $_ensure(1);
+}
+
+class CalibCollecting extends $pb.GeneratedMessage {
+  factory CalibCollecting({
+    $core.int? count,
+    $core.int? progress,
+  }) {
+    final result = create();
+    if (count != null) result.count = count;
+    if (progress != null) result.progress = progress;
+    return result;
+  }
+
+  CalibCollecting._();
+
+  factory CalibCollecting.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory CalibCollecting.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CalibCollecting',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'Skyle'),
+      createEmptyInstance: create)
+    ..aI(1, _omitFieldNames ? '' : 'count')
+    ..aI(2, _omitFieldNames ? '' : 'progress')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CalibCollecting clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CalibCollecting copyWith(void Function(CalibCollecting) updates) =>
+      super.copyWith((message) => updates(message as CalibCollecting))
+          as CalibCollecting;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static CalibCollecting create() => CalibCollecting._();
+  @$core.override
+  CalibCollecting createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static CalibCollecting getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CalibCollecting>(create);
+  static CalibCollecting? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get count => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set count($core.int value) => $_setSignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCount() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCount() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get progress => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set progress($core.int value) => $_setSignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasProgress() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearProgress() => $_clearField(2);
 }
 
 /// *

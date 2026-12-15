@@ -320,6 +320,7 @@ const Face$json = {
       '6': '.Skyle.Types.HeadPose',
       '10': 'headPose'
     },
+    {'1': 'confidence', '3': 5, '4': 1, '5': 1, '10': 'confidence'},
   ],
 };
 
@@ -328,7 +329,7 @@ final $typed_data.Uint8List faceDescriptor = $convert.base64Decode(
     'CgRGYWNlEjoKDGJvdW5kaW5nUmVjdBgBIAEoCzIWLlNreWxlLlR5cGVzLlJlY3RhbmdsZVIMYm'
     '91bmRpbmdSZWN0EiUKBGV5ZXMYAiABKAsyES5Ta3lsZS5UeXBlcy5FeWVzUgRleWVzEg4KAmlk'
     'GAMgASgMUgJpZBIxCghoZWFkUG9zZRgEIAEoCzIVLlNreWxlLlR5cGVzLkhlYWRQb3NlUghoZW'
-    'FkUG9zZQ==');
+    'FkUG9zZRIeCgpjb25maWRlbmNlGAUgASgBUgpjb25maWRlbmNl');
 
 @$core.Deprecated('Use matDescriptor instead')
 const Mat$json = {

@@ -207,6 +207,25 @@ class IPadOptions_iPadModel extends $pb.ProtobufEnum {
   static const IPadOptions_iPadModel IPad15_4 =
       IPadOptions_iPadModel._(47, _omitEnumNames ? '' : 'IPad15_4');
 
+  /// / 2026
+  ///  iPad Air 11-inch (M4)
+  static const IPadOptions_iPadModel IPad16_8 =
+      IPadOptions_iPadModel._(48, _omitEnumNames ? '' : 'IPad16_8');
+  static const IPadOptions_iPadModel IPad16_9 =
+      IPadOptions_iPadModel._(49, _omitEnumNames ? '' : 'IPad16_9');
+
+  /// iPad Air 13-inch (M4)
+  static const IPadOptions_iPadModel IPad16_10 =
+      IPadOptions_iPadModel._(50, _omitEnumNames ? '' : 'IPad16_10');
+  static const IPadOptions_iPadModel IPad16_11 =
+      IPadOptions_iPadModel._(51, _omitEnumNames ? '' : 'IPad16_11');
+
+  /// iPad mini (A20 Pro)
+  static const IPadOptions_iPadModel IPad19_1 =
+      IPadOptions_iPadModel._(52, _omitEnumNames ? '' : 'IPad19_1');
+  static const IPadOptions_iPadModel IPad19_2 =
+      IPadOptions_iPadModel._(53, _omitEnumNames ? '' : 'IPad19_2');
+
   static const $core.List<IPadOptions_iPadModel> values =
       <IPadOptions_iPadModel>[
     IPad8_5,
@@ -257,10 +276,16 @@ class IPadOptions_iPadModel extends $pb.ProtobufEnum {
     IPad15_6,
     IPad15_3,
     IPad15_4,
+    IPad16_8,
+    IPad16_9,
+    IPad16_10,
+    IPad16_11,
+    IPad19_1,
+    IPad19_2,
   ];
 
   static final $core.List<IPadOptions_iPadModel?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 47);
+      $pb.ProtobufEnum.$_initByValueList(values, 53);
   static IPadOptions_iPadModel? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
